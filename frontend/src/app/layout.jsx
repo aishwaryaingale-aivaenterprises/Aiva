@@ -1,3 +1,4 @@
+import Script from 'next/script';
 import { Inter, Fraunces } from 'next/font/google';
 import '../styles/lenis.css';
 import '../styles/styles.css';
@@ -98,6 +99,18 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className="dark-theme">
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-FPVHBKPV8S"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-FPVHBKPV8S');
+          `}
+        </Script>
         <ClientLayout>
           {children}
         </ClientLayout>
