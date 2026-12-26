@@ -73,6 +73,15 @@ const organizationSchema = {
     "email": "enquire@aivaenterprises.com",
   },
   "sameAs": ["https://www.linkedin.com/in/aishwarya-ingale1105/"],
+  "areaServed": ["IN", "US", "AE", "GB", "EU", "Worldwide"],
+  "knowsAbout": [
+    "Aseptic Fruit Pulp",
+    "Fruit Concentrates",
+    "Frozen Fruit Processing",
+    "IQF Fruits",
+    "IQF Vegetables",
+    "Bulk Food Export"
+  ],
   "hasCredential": CERTIFICATIONS.map((name) => ({
     "@type": "Certification",
     "name": name,

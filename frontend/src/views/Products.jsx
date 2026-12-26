@@ -33,6 +33,23 @@ function Products({ categorySlug }) {
     })),
   };
 
+  const faqSchema = category?.faqs?.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": category.faqs.map((item) => ({
+          "@type": "Question",
+          "name": item.q,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": item.a,
+          },
+        })),
+      }
+    : null;
+
+  const schemas = faqSchema ? [itemListSchema, faqSchema] : [itemListSchema];
+
   useEffect(() => {
     // If there's a hash in the URL, try to scroll to it
     if (typeof window !== 'undefined' && window.location.hash) {
@@ -50,7 +67,7 @@ function Products({ categorySlug }) {
 
   return (
     <>
-      <SEO jsonLd={[itemListSchema]} />
+      <SEO jsonLd={schemas} />
       <ProductHero />
       {category && (
         <div className="container" style={{ maxWidth: '900px', margin: '0 auto', padding: '0 20px 20px', textAlign: 'center' }}>
@@ -58,6 +75,36 @@ function Products({ categorySlug }) {
         </div>
       )}
       <ProductGrid categorySlug={categorySlug} />
+
+      {category?.faqs?.length > 0 && (
+        <section className="section-padding dark-section" style={{ paddingTop: '20px', paddingBottom: '60px' }}>
+          <div className="container" style={{ maxWidth: '900px', margin: '0 auto' }}>
+            <h2 className="text-light" style={{ fontSize: '1.75rem', marginBottom: '24px', textAlign: 'center' }}>
+              Frequently Asked Questions about {category.title}
+            </h2>
+            <div style={{ display: 'grid', gap: '16px' }}>
+              {category.faqs.map((faq, idx) => (
+                <div
+                  key={idx}
+                  style={{
+                    background: 'var(--c-dark-grey)',
+                    padding: '22px 24px',
+                    borderRadius: '10px',
+                    border: '1px solid rgba(255,255,255,0.08)',
+                  }}
+                >
+                  <h3 style={{ color: 'var(--c-mango)', fontSize: '1.05rem', fontWeight: 600, marginBottom: '8px' }}>
+                    {faq.q}
+                  </h3>
+                  <p className="text-light-dim" style={{ lineHeight: 1.65, margin: 0 }}>
+                    {faq.a}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <BulkInquiry />
     </>

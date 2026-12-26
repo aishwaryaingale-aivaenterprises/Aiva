@@ -1,5 +1,6 @@
 import { productsData } from '@/data/products';
 import { CATEGORIES } from '@/data/categories';
+import { guidesData } from '@/data/guides';
 
 export const dynamic = 'force-static';
 
@@ -9,6 +10,7 @@ export default function sitemap() {
   const staticRoutes = [
     { url: `${BASE_URL}/`, changeFrequency: 'weekly', priority: 1.0 },
     { url: `${BASE_URL}/products`, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${BASE_URL}/guides`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${BASE_URL}/about`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/contact`, changeFrequency: 'monthly', priority: 0.7 },
   ];
@@ -25,5 +27,11 @@ export default function sitemap() {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...categoryRoutes, ...productRoutes];
+  const guideRoutes = guidesData.map((guide) => ({
+    url: `${BASE_URL}/guides/${guide.slug}`,
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }));
+
+  return [...staticRoutes, ...categoryRoutes, ...productRoutes, ...guideRoutes];
 }

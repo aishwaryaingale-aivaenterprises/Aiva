@@ -14,6 +14,7 @@ function Footer() {
             <h3>Quick Links</h3>
             <Link href="/about">About Us</Link>
             <Link href="/products">Products</Link>
+            <Link href="/guides">Export Guides</Link>
             <Link href="/about#certifications">Certifications</Link>
             <Link href="/contact">Contact</Link>
           </div>

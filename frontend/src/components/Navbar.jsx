@@ -54,6 +54,7 @@ function Navbar() {
               </a>
             </div>
           </div>
+          <Link href="/guides" onClick={closeMenu}>Guides</Link>
           <Link href="/about" onClick={closeMenu}>About Us</Link>
           <Link href="/#contact" onClick={closeMenu}>Contact</Link>
         </nav>
