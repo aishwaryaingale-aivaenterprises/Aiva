@@ -7,7 +7,7 @@ export const CATEGORY_META = {
   aseptic: {
     label: 'Aseptic pulp/paste',
     title: 'Aseptic Fruit Pulp & Paste',
-    description: "AIVA's aseptic fruit pulp and paste range includes Alphonso & Totapuri Mango, Pink/White Guava, Papaya, Banana Pulp, and Tomato Paste — bulk export packaging, 24-month shelf life.",
+    description: "Explore AIVA's aseptic fruit pulp & paste range: Alphonso & Totapuri Mango, Guava, Papaya, Banana & Tomato Paste in bulk export packaging.",
     intro: "Our aseptic pulp and paste range is processed and packed under sterile conditions for a 24-month ambient shelf life, ideal for beverage, dairy, and food manufacturers sourcing in bulk. The range spans Alphonso, Totapuri, and Kesar Mango, Pink/White Guava, Papaya, Banana, and Tomato Paste.",
   },
   concentrates: {
@@ -18,7 +18,7 @@ export const CATEGORY_META = {
   },
   'iqf-fruits': {
     label: 'IQF fruits',
-    title: 'IQF Fruits',
+    title: 'IQF Fruits Bulk Exporter & Supplier',
     description: 'AIVA supplies Individually Quick Frozen (IQF) fruits — Mango Dices, Banana Dices, Guava Dices, and Strawberry — for global foodservice and manufacturing.',
     intro: 'Our Individually Quick Frozen (IQF) fruits lock in flavour, colour, and nutrition at the point of harvest, giving foodservice and manufacturing customers a consistent, ready-to-use ingredient. The range includes Mango Dices, Banana Dices, Guava Dices, and Strawberry.',
   },

@@ -14,6 +14,12 @@
     }
   ],
   "routes": [
+    {
+      "src": "/(.*)",
+      "has": [{ "type": "host", "value": "aivaenterprises.com" }],
+      "status": 301,
+      "headers": { "Location": "https://www.aivaenterprises.com/$1" }
+    },
     { "src": "/api/(.*)", "dest": "/backend/server.js" },
     { "handle": "filesystem" },
     { "src": "/admin/?", "dest": "/admin/index.html" },

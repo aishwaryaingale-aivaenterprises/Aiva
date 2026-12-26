@@ -29,7 +29,7 @@ export async function generateMetadata({ params }) {
   const product = getProductBySlug(slug);
   if (!product) return {};
 
-  const title = `${product.name} | AIVA Enterprises`;
+  const title = product.seoTitle || `${product.name} | AIVA Enterprises`;
   const description = product.description || `Premium ${product.category} for global export from AIVA Enterprises.`;
   return {
     title,

@@ -32,6 +32,8 @@ const ProductCard = ({ product, handleQuoteClick }) => {
   };
 
   const imageUrl = getImageUrl(product.image || product.image_url);
+  const productUrl = `/products/${product.slug || product._id || product.id}`;
+  const displayName = product.name ? product.name.replace(/^IQF\s+/i, '') : '';
 
   // Animation variants
   const containerVariants = {
@@ -92,13 +94,22 @@ const ProductCard = ({ product, handleQuoteClick }) => {
         animate={{ scale: isHovered && !isMobile ? 1.05 : 1 }}
         transition={{ duration: 0.4, ease: 'easeOut' }}
       >
-        <img loading="lazy"
-          src={imageUrl} 
-          alt={product.name} 
-          className={`w-full h-full object-contain p-6 ${
-            product.name?.includes('Coriander') ? 'scale-[1.15]' : ''
-          }`}
-        />
+        <Link
+          href={productUrl}
+          aria-label={`View ${displayName} bulk export specifications`}
+          onClick={(e) => {
+            if (isMobile) e.preventDefault();
+          }}
+          className="block w-full h-full"
+        >
+          <img loading="lazy"
+            src={imageUrl} 
+            alt={product.name} 
+            className={`w-full h-full object-contain p-6 ${
+              product.name?.includes('Coriander') ? 'scale-[1.15]' : ''
+            }`}
+          />
+        </Link>
       </motion.div>
 
       {/* Overlay & Content */}

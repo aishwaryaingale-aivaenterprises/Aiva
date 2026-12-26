@@ -15,7 +15,7 @@ function Footer() {
             <Link href="/about">About Us</Link>
             <Link href="/products">Products</Link>
             <Link href="/about#certifications">Certifications</Link>
-            <Link href="#contact">Contact</Link>
+            <Link href="/contact">Contact</Link>
           </div>
           <div className="footer-social">
             <h3>Connect</h3>
