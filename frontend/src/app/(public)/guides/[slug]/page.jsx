@@ -90,7 +90,7 @@ export default async function GuideDetailPage({ params }) {
             {guide.description}
           </p>
 
-          <div style={{ display: 'grid', gap: '32px', marginBottom: '56px' }}>
+          <div style={{ display: 'grid', gap: '32px', marginBottom: '48px' }}>
             {guide.sections.map((section, index) => (
               <section key={index}>
                 <h2 className="text-light" style={{ fontSize: '1.45rem', marginBottom: '12px' }}>
@@ -102,6 +102,45 @@ export default async function GuideDetailPage({ params }) {
               </section>
             ))}
           </div>
+
+          {guide.specTable?.length > 0 && (
+            <div style={{ padding: '28px', borderRadius: '12px', background: 'var(--c-dark-grey)', border: '1px solid rgba(255,255,255,0.08)', marginBottom: '36px' }}>
+              <h2 className="text-light" style={{ fontSize: '1.3rem', marginBottom: '16px' }}>
+                Key Export &amp; Technical Specifications
+              </h2>
+              <div style={{ display: 'grid', gap: '12px' }}>
+                {guide.specTable.map((row, idx) => (
+                  <div
+                    key={idx}
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      justifyContent: 'space-between',
+                      gap: '8px',
+                      paddingBottom: '10px',
+                      borderBottom: idx < guide.specTable.length - 1 ? '1px solid rgba(255,255,255,0.06)' : 'none',
+                    }}
+                  >
+                    <span style={{ color: 'var(--c-mango)', fontWeight: 600, fontSize: '0.92rem' }}>{row.param}</span>
+                    <span style={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.92rem' }}>{row.value}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {guide.checklist?.length > 0 && (
+            <div style={{ padding: '28px', borderRadius: '12px', background: 'var(--c-dark-grey)', border: '1px solid rgba(255,255,255,0.08)', marginBottom: '40px' }}>
+              <h2 className="text-light" style={{ fontSize: '1.3rem', marginBottom: '14px' }}>
+                B2B Buyer Procurement Checklist
+              </h2>
+              <ul style={{ margin: 0, paddingLeft: '20px', display: 'grid', gap: '10px', color: 'rgba(255,255,255,0.8)', lineHeight: 1.65 }}>
+                {guide.checklist.map((item, idx) => (
+                  <li key={idx}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {guide.relatedProducts?.length > 0 && (
             <div style={{ padding: '28px', borderRadius: '12px', background: 'var(--c-dark-grey)', border: '1px solid rgba(255,255,255,0.08)', marginBottom: '40px' }}>

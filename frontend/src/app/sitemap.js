@@ -1,6 +1,7 @@
 import { productsData } from '@/data/products';
 import { CATEGORIES } from '@/data/categories';
 import { guidesData } from '@/data/guides';
+import { cropReportsData } from '@/data/cropReports';
 
 export const dynamic = 'force-static';
 
@@ -11,6 +12,9 @@ export default function sitemap() {
     { url: `${BASE_URL}/`, changeFrequency: 'weekly', priority: 1.0 },
     { url: `${BASE_URL}/products`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${BASE_URL}/guides`, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${BASE_URL}/crop-reports`, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${BASE_URL}/why-aiva`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/case-studies`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/about`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/contact`, changeFrequency: 'monthly', priority: 0.7 },
   ];
@@ -33,5 +37,17 @@ export default function sitemap() {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...categoryRoutes, ...productRoutes, ...guideRoutes];
+  const cropReportRoutes = cropReportsData.map((report) => ({
+    url: `${BASE_URL}/crop-reports/${report.slug}`,
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }));
+
+  return [
+    ...staticRoutes,
+    ...categoryRoutes,
+    ...productRoutes,
+    ...guideRoutes,
+    ...cropReportRoutes,
+  ];
 }

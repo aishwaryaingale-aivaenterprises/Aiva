@@ -109,6 +109,52 @@ function Products({ categorySlug }) {
       )}
       <ProductGrid categorySlug={categorySlug} />
 
+      {category && (
+        <section className="section-padding dark-section" style={{ paddingTop: '20px', paddingBottom: '20px' }}>
+          <div className="container" style={{ maxWidth: '960px', margin: '0 auto' }}>
+            <div style={{ background: 'var(--c-dark-grey)', padding: '28px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.08)', marginBottom: '24px' }}>
+              <h2 className="text-light" style={{ fontSize: '1.35rem', marginBottom: '16px' }}>
+                {category.title} — Bulk Export Specification Overview
+              </h2>
+              <div style={{ display: 'grid', gap: '10px' }}>
+                {productsData.filter((p) => p.tab === categorySlug).map((p) => (
+                  <div
+                    key={p.slug}
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: '10px',
+                      paddingBottom: '10px',
+                      borderBottom: '1px solid rgba(255,255,255,0.06)',
+                    }}
+                  >
+                    <Link href={`/products/${p.slug}`} style={{ color: 'var(--c-mango)', fontWeight: 600, textDecoration: 'none' }}>
+                      {p.name}
+                    </Link>
+                    <span style={{ color: 'rgba(255,255,255,0.78)', fontSize: '0.9rem' }}>
+                      {p.brix && p.brix !== 'TODO_SPEC' ? `${p.brix} · ` : ''}{p.shelfLife} Shelf Life · Quote-Only FCL
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '20px' }}>
+                <Link href="/crop-reports" className="btn btn-outline" style={{ fontSize: '0.85rem', padding: '8px 16px' }}>
+                  Seasonal Crop Reports
+                </Link>
+                <Link href="/guides" className="btn btn-outline" style={{ fontSize: '0.85rem', padding: '8px 16px' }}>
+                  Technical Export Guides
+                </Link>
+                <Link href="/why-aiva" className="btn btn-outline" style={{ fontSize: '0.85rem', padding: '8px 16px' }}>
+                  Why Choose AIVA
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
       {!category && (
         <section className="section-padding dark-section" style={{ paddingTop: '20px', paddingBottom: '20px' }}>
           <div className="container" style={{ maxWidth: '960px', margin: '0 auto' }}>

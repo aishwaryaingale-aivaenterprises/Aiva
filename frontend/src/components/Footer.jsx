@@ -15,6 +15,9 @@ function Footer() {
             <Link href="/about">About Us</Link>
             <Link href="/products">Products</Link>
             <Link href="/guides">Export Guides</Link>
+            <Link href="/crop-reports">Crop Reports</Link>
+            <Link href="/why-aiva">Why AIVA</Link>
+            <Link href="/case-studies">Case Studies</Link>
             <Link href="/about#certifications">Certifications</Link>
             <Link href="/contact">Contact</Link>
           </div>

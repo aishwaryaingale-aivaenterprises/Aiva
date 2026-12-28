@@ -6,6 +6,7 @@ import SEO from '../components/SEO';
 import gsap from 'gsap';
 import { productsData, getProductBySlug } from '../data/products';
 import { CATEGORY_META } from '../data/categories';
+import { cropReportsData } from '../data/cropReports';
 import { API_BASE } from '../config';
 
 const TAB_SPECS = {
@@ -147,6 +148,9 @@ function ProductDetail() {
   const relatedProducts = productsData
     .filter((p) => p.tab === tabKey && p.slug !== product.slug)
     .slice(0, 4);
+  const matchingCropReport = cropReportsData.find((r) =>
+    r.relatedProductSlugs.includes(product.slug)
+  );
 
   const productUrl = `https://www.aivaenterprises.com/products/${product.slug || slug}`;
   const imageUrl = getImageUrl(product.image_url || product.image);
@@ -290,6 +294,11 @@ function ProductDetail() {
                 <Link href={`/products/${tabKey}`} className="btn btn-outline">
                   Back to {categoryMeta?.label || 'Grid'}
                 </Link>
+                {matchingCropReport && (
+                  <Link href={`/crop-reports/${matchingCropReport.slug}`} className="btn btn-outline">
+                    View Crop Report
+                  </Link>
+                )}
               </div>
             </div>
           </div>
