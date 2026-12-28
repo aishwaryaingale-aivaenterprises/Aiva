@@ -149,22 +149,10 @@ function ProductDetail() {
       "@type": "Brand",
       "name": "AIVA Enterprises"
     },
-    "offers": {
-      "@type": "Offer",
-      "url": productUrl,
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock",
-      "businessFunction": "http://purl.org/goodrelations/v1#Sell",
-      "eligibleQuantity": {
-        "@type": "QuantitativeValue",
-        "value": 1,
-        "unitText": "20ft FCL / Bulk Export Order"
-      },
-      "seller": {
-        "@type": "Organization",
-        "name": "AIVA Enterprises",
-        "url": "https://www.aivaenterprises.com"
-      }
+    "manufacturer": {
+      "@type": "Organization",
+      "name": "AIVA Enterprises",
+      "url": "https://www.aivaenterprises.com"
     },
     "additionalProperty": [
       { "@type": "PropertyValue", "name": "Shelf Life", "value": product.shelfLife || "24 Months" },
