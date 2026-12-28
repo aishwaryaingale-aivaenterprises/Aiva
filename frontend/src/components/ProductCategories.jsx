@@ -144,6 +144,34 @@ function ProductCategories() {
             to="/products/iqf-frozen"
           />
         </div>
+
+        <div style={{ maxWidth: '1100px', margin: '48px auto 0', textAlign: 'center' }}>
+          <p style={{ color: 'var(--c-mango)', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 600, marginBottom: '16px' }}>
+            Featured Bulk Export Products
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px' }}>
+            {[
+              { slug: 'alphonso-mango-pulp', label: 'Alphonso Mango Pulp' },
+              { slug: 'kesar-mango-pulp', label: 'Kesar Mango Pulp' },
+              { slug: 'totapuri-mango-dices', label: 'Totapuri Mango Dices' },
+              { slug: 'tomato-paste', label: 'Aseptic Tomato Paste' },
+              { slug: 'banana-concentrate', label: 'Banana Concentrate' },
+              { slug: 'papaya-pulp', label: 'Papaya Pulp' },
+              { slug: 'pink-white-guava-pulp', label: 'Pink/White Guava Pulp' },
+              { slug: 'white-guava-concentrate', label: 'White Guava Concentrate' },
+              { slug: 'strawberry', label: 'IQF Strawberry' },
+            ].map((item) => (
+              <Link
+                key={item.slug}
+                href={`/products/${item.slug}`}
+                className="btn btn-outline"
+                style={{ fontSize: '0.82rem', padding: '8px 14px' }}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

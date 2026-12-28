@@ -10,44 +10,59 @@ import { API_BASE } from '../config';
 
 const TAB_SPECS = {
   aseptic: {
-    processing: 'Aseptic Sterilization & Cold-Fill',
+    processing: 'Aseptic Thermal Sterilization & Cold-Fill',
     packaging: '215 kg / 220 kg Aseptic Bag-in-Drum (Food-Grade Steel/HDPE)',
+    containerLoad: '80 Drums per 20ft FCL (~17.2 – 18.4 MT net weight)',
     storage: 'Ambient (Cool, Dry Place — 15°C to 25°C)',
     moq: '1 × 20ft FCL (~17.2 – 18.4 MT / 80 Drums)',
     incoterms: 'FOB (Nhava Sheva / Mundra), CIF, CFR',
-    applications: 'Fruit juices, nectars, ready-to-drink (RTD) beverages, dairy & yogurts, ice cream, baby food, jams, bakery fillings, and culinary sauces.',
+    leadTime: 'Samples in 3–5 business days; FCL dispatch in 10–15 days',
+    applications: 'Ready-to-drink (RTD) juices, fruit nectars, dairy & yogurts, ice cream, baby food, jams, bakery fillings, and culinary sauces.',
+    qualityParams: 'Standardized Brix, titratable acidity, pH, viscosity (Bostwick), colour consistency, and commercial sterility tested per batch.',
   },
   concentrates: {
     processing: 'Vacuum Evaporation & Aseptic Sterilization',
     packaging: '215 kg / 220 kg Aseptic Bag-in-Drum (80 Drums per 20ft FCL)',
+    containerLoad: '80 Drums per 20ft FCL (~17.2 – 18.4 MT net weight)',
     storage: 'Ambient or Chilled (4°C – 15°C for Extended Colour Retention)',
     moq: '1 × 20ft FCL (~17.2 – 18.4 MT)',
     incoterms: 'FOB (Nhava Sheva / Mundra), CIF, CFR',
+    leadTime: 'Samples in 3–5 business days; FCL dispatch in 10–15 days',
     applications: 'Industrial beverage blending, reconstituted juices, fruit nectars, carbonated fruit drinks, confectionery, and flavoured syrups.',
+    qualityParams: 'High-Brix concentration verified by refractometer, balanced pH/acidity, zero added sugar or preservatives, and full microbial clearance.',
   },
   'iqf-fruits': {
     processing: 'Individually Quick Frozen (IQF) at -35°C to -40°C',
     packaging: '10 kg / 20 kg Food-Grade Poly-Lined Corrugated Cartons',
+    containerLoad: '10 – 12 MT per 20ft Reefer FCL; 22 – 24 MT per 40ft High-Cube Reefer',
     storage: 'Deep Frozen (-18°C or Below Cold Chain)',
     moq: '1 × 20ft Reefer FCL (~10 – 12 MT) or Mixed Container',
     incoterms: 'FOB (Nhava Sheva / Mundra), CIF, CFR',
+    leadTime: 'Samples in 3–5 business days; Reefer FCL dispatch in 10–15 days',
     applications: 'Smoothie blends, gelato & ice cream inclusions, bakery & patisserie, fruit compotes, HoReCa foodservice, and retail frozen packs.',
+    qualityParams: 'Uniform dice/cut calibration, free-flowing non-clumping freeze, metal-detector screening, and strict microbiological compliance.',
   },
   'iqf-frozen': {
     processing: 'Blanched / Par-Fried & Blast Frozen (IQF)',
     packaging: '10 kg / 20 kg Food-Grade Poly-Lined Export Cartons',
+    containerLoad: '10 – 12 MT per 20ft Reefer FCL; 22 – 24 MT per 40ft High-Cube Reefer',
     storage: 'Deep Frozen (-18°C or Below Cold Chain)',
     moq: '1 × 20ft Reefer FCL (~10 – 12 MT) or Mixed Container',
     incoterms: 'FOB (Nhava Sheva / Mundra), CIF, CFR',
+    leadTime: 'Samples in 3–5 business days; Reefer FCL dispatch in 10–15 days',
     applications: 'QSR chains, hotels & restaurants (HoReCa), ready-to-eat meals, commercial sauces, curries, and industrial food manufacturing.',
+    qualityParams: 'Consistent cut size, low moisture/oil variance, sensory aroma retention, metal-detector verified, and -18°C cold-chain logging.',
   },
   vegetables: {
     processing: 'Washed, Blanched & Individually Quick Frozen (IQF)',
     packaging: '10 kg / 20 kg Food-Grade Poly-Lined Export Cartons',
+    containerLoad: '10 – 12 MT per 20ft Reefer FCL; 22 – 24 MT per 40ft High-Cube Reefer',
     storage: 'Deep Frozen (-18°C or Below Cold Chain)',
     moq: '1 × 20ft Reefer FCL (~10 – 12 MT) or Mixed Container',
     incoterms: 'FOB (Nhava Sheva / Mundra), CIF, CFR',
+    leadTime: 'Samples in 3–5 business days; Reefer FCL dispatch in 10–15 days',
     applications: 'Ready meals, soups & stews, institutional catering, HoReCa kitchens, and private-label frozen vegetable retail.',
+    qualityParams: 'Peroxidase-negative blanching, natural green/bright colour retention, zero foreign matter, and full pesticide residue compliance.',
   },
 };
 
@@ -137,6 +152,25 @@ function ProductDetail() {
   const imageUrl = getImageUrl(product.image_url || product.image);
   const fullImageUrl = imageUrl.startsWith('http') ? imageUrl : `https://www.aivaenterprises.com${imageUrl}`;
 
+  const productFaqs = [
+    {
+      q: `Who exports ${displayName} in bulk from India?`,
+      a: `AIVA Enterprises (CBD Belapur, Navi Mumbai, India) is a dedicated B2B exporter of ${displayName} with a 70 MT/day processing capacity, supplying beverage, dairy, foodservice, and industrial buyers worldwide on a quote-only basis.`,
+    },
+    {
+      q: `How do I request a bulk quote or sample for ${displayName}?`,
+      a: `All orders are quote-only based on container volume, packaging format, and destination port. Contact our export desk via the inquiry form, phone (+91-88281-77533), or WhatsApp. Sample dispatches take 3–5 business days and FCL container shipments dispatch in 10–15 days from Nhava Sheva (JNPT) or Mundra ports.`,
+    },
+    {
+      q: `What packaging, shelf life, and MOQ apply to ${displayName}?`,
+      a: `${displayName} is supplied in ${specs.packaging} with a ${product.shelfLife || '24 Months'} shelf life under ${specs.storage}. Minimum Order Quantity (MOQ) is ${specs.moq} under ${specs.incoterms} terms.`,
+    },
+    {
+      q: `Which regions and certifications does AIVA Enterprises support?`,
+      a: `We export across North America, Europe, the Middle East, and Asia-Pacific with full batch Certificate of Analysis (COA), Phytosanitary certificates, and compliance aligned with ${CERTIFICATIONS.join(', ')}.`,
+    },
+  ];
+
   const productJsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -175,9 +209,19 @@ function ProductDetail() {
     ],
   };
 
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": productFaqs.map((item) => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": { "@type": "Answer", "text": item.a },
+    })),
+  };
+
   return (
     <>
-      <SEO jsonLd={[productJsonLd, breadcrumbJsonLd]} />
+      <SEO jsonLd={[productJsonLd, breadcrumbJsonLd, faqJsonLd]} />
 
       <section className="section-padding dark-section" style={{ paddingTop: '150px', minHeight: '100vh' }}>
         <div className="container">
@@ -193,42 +237,58 @@ function ProductDetail() {
             </div>
             <div className="split-right pd-animate">
               <h1 className="section-title text-light" style={{ fontSize: '3rem', marginBottom: '10px' }}>{displayName}</h1>
-              <p style={{ color: 'var(--c-mango)', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600, marginBottom: '24px' }}>
-                {categoryMeta?.title || product.category} · Bulk Export Supply
+              <p style={{ color: 'var(--c-mango)', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600, marginBottom: '18px' }}>
+                {categoryMeta?.title || product.category} · Bulk Export Supply (Quote-Only)
               </p>
-              <p className="section-desc text-light-dim" style={{ marginBottom: '32px' }}>
+              <p className="section-desc text-light-dim" style={{ marginBottom: '20px' }}>
                 {product.description}
               </p>
+              <p className="text-light-dim" style={{ lineHeight: 1.65, marginBottom: '28px', fontSize: '0.95rem' }}>
+                Supplied directly from AIVA Enterprises in Navi Mumbai, India (70 MT/day capacity) to global beverage,
+                dairy, bakery, and foodservice manufacturers across North America, Europe, the Middle East, and Asia-Pacific.
+                All commercial orders are custom-quoted by volume, packaging, and destination port.
+              </p>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginBottom: '32px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '14px', marginBottom: '28px' }}>
                 {product.shelfLife && (
-                  <div style={{ background: 'var(--c-dark-grey)', padding: '18px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.08)' }}>
+                  <div style={{ background: 'var(--c-dark-grey)', padding: '16px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.08)' }}>
                     <p style={{ color: '#888', fontSize: '0.75rem', textTransform: 'uppercase', fontWeight: 600, marginBottom: '5px' }}>Shelf Life</p>
-                    <p style={{ color: '#fff', fontSize: '1.1rem', fontWeight: 500 }}>{product.shelfLife}</p>
+                    <p style={{ color: '#fff', fontSize: '1.05rem', fontWeight: 500 }}>{product.shelfLife}</p>
                   </div>
                 )}
                 {product.brix && product.brix !== 'TODO_SPEC' && (
-                  <div style={{ background: 'var(--c-dark-grey)', padding: '18px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.08)' }}>
+                  <div style={{ background: 'var(--c-dark-grey)', padding: '16px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.08)' }}>
                     <p style={{ color: '#888', fontSize: '0.75rem', textTransform: 'uppercase', fontWeight: 600, marginBottom: '5px' }}>Brix / Grade</p>
-                    <p style={{ color: '#fff', fontSize: '1.1rem', fontWeight: 500 }}>{product.brix}</p>
+                    <p style={{ color: '#fff', fontSize: '1.05rem', fontWeight: 500 }}>{product.brix}</p>
                   </div>
                 )}
-                <div style={{ background: 'var(--c-dark-grey)', padding: '18px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.08)' }}>
+                <div style={{ background: 'var(--c-dark-grey)', padding: '16px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.08)' }}>
                   <p style={{ color: '#888', fontSize: '0.75rem', textTransform: 'uppercase', fontWeight: 600, marginBottom: '5px' }}>MOQ</p>
                   <p style={{ color: '#fff', fontSize: '0.95rem', fontWeight: 500 }}>{specs.moq}</p>
                 </div>
-                <div style={{ background: 'var(--c-dark-grey)', padding: '18px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.08)' }}>
-                  <p style={{ color: '#888', fontSize: '0.75rem', textTransform: 'uppercase', fontWeight: 600, marginBottom: '5px' }}>Incoterms</p>
-                  <p style={{ color: '#fff', fontSize: '0.95rem', fontWeight: 500 }}>{specs.incoterms}</p>
+                <div style={{ background: 'var(--c-dark-grey)', padding: '16px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.08)' }}>
+                  <p style={{ color: '#888', fontSize: '0.75rem', textTransform: 'uppercase', fontWeight: 600, marginBottom: '5px' }}>Lead Time</p>
+                  <p style={{ color: '#fff', fontSize: '0.9rem', fontWeight: 500 }}>{specs.leadTime}</p>
                 </div>
               </div>
 
-              <div className="pd-animate">
-                <Link href={`/products/${tabKey}`} className="btn btn-outline" style={{ marginRight: '15px' }}>
-                  Back to {categoryMeta?.label || 'Grid'}
-                </Link>
+              <div className="pd-animate" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
                 <Link href="/contact" className="btn btn-primary">
-                  Request Quote
+                  Request Bulk Quote
+                </Link>
+                <a
+                  href="https://wa.me/918828177533"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline"
+                >
+                  WhatsApp Export Desk
+                </a>
+                <a href="tel:+918828177533" className="btn btn-outline">
+                  Call +91-88281-77533
+                </a>
+                <Link href={`/products/${tabKey}`} className="btn btn-outline">
+                  Back to {categoryMeta?.label || 'Grid'}
                 </Link>
               </div>
             </div>
@@ -247,30 +307,64 @@ function ProductDetail() {
                   and sensory quality checks prior to dispatch.
                 </p>
                 <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '10px', color: 'rgba(255,255,255,0.78)', fontSize: '0.95rem' }}>
-                  <li><strong>Processing:</strong> {specs.processing}</li>
-                  <li><strong>Packaging:</strong> {specs.packaging}</li>
+                  <li><strong>Processing Method:</strong> {specs.processing}</li>
+                  <li><strong>Packaging Format:</strong> {specs.packaging}</li>
+                  <li><strong>Container Load Capacity:</strong> {specs.containerLoad}</li>
                   <li><strong>Storage Condition:</strong> {specs.storage}</li>
                   <li><strong>Minimum Order Quantity (MOQ):</strong> {specs.moq}</li>
                   <li><strong>Trade Terms (Incoterms):</strong> {specs.incoterms}</li>
+                  <li><strong>Dispatch &amp; Sample Lead Time:</strong> {specs.leadTime}</li>
                 </ul>
               </div>
 
               <div>
                 <h2 className="text-light" style={{ fontSize: '1.5rem', marginBottom: '16px' }}>
-                  Applications &amp; Global Compliance
+                  Applications, Quality &amp; Ordering Process
                 </h2>
-                <p className="text-light-dim" style={{ lineHeight: 1.7, marginBottom: '16px' }}>
-                  <strong>Key Applications:</strong> {specs.applications}
+                <p className="text-light-dim" style={{ lineHeight: 1.7, marginBottom: '14px' }}>
+                  <strong>Industrial Applications:</strong> {specs.applications}
                 </p>
-                <p className="text-light-dim" style={{ lineHeight: 1.7, marginBottom: '16px' }}>
-                  Our export operations comply with international food safety standards, offering full batch traceability,
-                  Certificate of Analysis (COA), Phytosanitary certificates, and customs documentation for shipments across
-                  North America, Europe, the Middle East, and Asia-Pacific.
+                <p className="text-light-dim" style={{ lineHeight: 1.7, marginBottom: '14px' }}>
+                  <strong>Quality Parameters:</strong> {specs.qualityParams}
+                </p>
+                <p className="text-light-dim" style={{ lineHeight: 1.7, marginBottom: '14px' }}>
+                  <strong>How B2B Ordering Works:</strong> Share your target destination port, annual or container volume, and
+                  preferred packaging via our <Link href="/contact" style={{ color: 'var(--c-mango)' }}>export inquiry desk</Link> or
+                  email <a href="mailto:enquire@aivaenterprises.com" style={{ color: 'var(--c-mango)' }}>enquire@aivaenterprises.com</a>.
+                  We issue a tailored FOB/CIF quotation along with batch COA, Phytosanitary, and customs documentation for
+                  shipments across North America, Europe, the Middle East, and Asia-Pacific.
                 </p>
                 <p className="text-light-dim" style={{ lineHeight: 1.7 }}>
                   <strong>Certifications:</strong> {CERTIFICATIONS.join(' · ')}
                 </p>
               </div>
+            </div>
+          </div>
+
+          {/* Product FAQs */}
+          <div style={{ marginTop: '64px', paddingTop: '48px', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+            <h2 className="text-light" style={{ fontSize: '1.5rem', marginBottom: '24px' }}>
+              Frequently Asked Questions — {displayName}
+            </h2>
+            <div style={{ display: 'grid', gap: '16px' }}>
+              {productFaqs.map((faq, idx) => (
+                <div
+                  key={idx}
+                  style={{
+                    background: 'var(--c-dark-grey)',
+                    padding: '20px 24px',
+                    borderRadius: '10px',
+                    border: '1px solid rgba(255,255,255,0.08)',
+                  }}
+                >
+                  <h3 style={{ color: 'var(--c-mango)', fontSize: '1.05rem', fontWeight: 600, marginBottom: '8px' }}>
+                    {faq.q}
+                  </h3>
+                  <p className="text-light-dim" style={{ lineHeight: 1.65, margin: 0 }}>
+                    {faq.a}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
 

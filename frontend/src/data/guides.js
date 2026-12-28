@@ -10,7 +10,9 @@ export const guidesData = [
     relatedProducts: [
       { slug: 'alphonso-mango-pulp', label: 'Alphonso Mango Pulp' },
       { slug: 'totapuri-mango-pulp', label: 'Totapuri Mango Pulp' },
+      { slug: 'papaya-pulp', label: 'Papaya Pulp' },
       { slug: 'pink-white-guava-pulp', label: 'Pink/White Guava Pulp' },
+      { slug: 'banana-concentrate', label: 'Banana Concentrate' },
       { slug: 'aseptic', label: 'All Aseptic Pulps & Pastes' },
     ],
     sections: [
@@ -44,6 +46,8 @@ export const guidesData = [
       { slug: 'alphonso-mango-pulp', label: 'Alphonso Mango Pulp' },
       { slug: 'totapuri-mango-pulp', label: 'Totapuri Mango Pulp' },
       { slug: 'kesar-mango-pulp', label: 'Kesar Mango Pulp' },
+      { slug: 'papaya-pulp', label: 'Papaya Pulp' },
+      { slug: 'pink-white-guava-pulp', label: 'Pink/White Guava Pulp' },
       { slug: 'totapuri-mango-concentrate', label: 'Totapuri Mango Concentrate' },
     ],
     sections: [
@@ -163,7 +167,9 @@ export const guidesData = [
     relatedProducts: [
       { slug: 'tomato-paste', label: 'Aseptic Tomato Paste' },
       { slug: 'papaya-pulp', label: 'Aseptic Papaya Pulp' },
-      { slug: 'banana-pulp', label: 'Aseptic Banana Pulp' },
+      { slug: 'pink-white-guava-pulp', label: 'Pink/White Guava Pulp' },
+      { slug: 'white-guava-concentrate', label: 'White Guava Concentrate' },
+      { slug: 'strawberry', label: 'IQF Strawberry' },
       { slug: 'products', label: 'Explore Full Catalogue' },
     ],
     sections: [
