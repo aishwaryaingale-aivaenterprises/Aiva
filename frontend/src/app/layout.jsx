@@ -23,6 +23,16 @@ export const metadata = {
   metadataBase: new URL('https://www.aivaenterprises.com'),
   title: 'AIVA Enterprises - Premium Food Sourcing',
   description: 'AIVA Enterprises is a global sourcing and supply company delivering premium aseptic fruit pulps, concentrates, and IQF fruits.',
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon-48x48.png', type: 'image/png', sizes: '48x48' },
+      { url: '/favicon-96x96.png', type: 'image/png', sizes: '96x96' },
+      { url: '/favicon-192x192.png', type: 'image/png', sizes: '192x192' },
+    ],
+    shortcut: ['/favicon.ico'],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
   openGraph: {
     title: 'AIVA Enterprises - Premium Food Sourcing',
     description: 'AIVA Enterprises is a global sourcing and supply company delivering premium aseptic fruit pulps, concentrates, and IQF fruits.',
