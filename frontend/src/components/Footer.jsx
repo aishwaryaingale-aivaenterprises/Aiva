@@ -35,6 +35,17 @@ function Footer() {
         </div>
         <div className="footer-bottom">
           <p>&copy; 2026 AIVA Enterprises. All rights reserved.</p>
+          <p style={{ fontSize: '0.85rem', opacity: 0.85 }}>
+            Website Development &amp; Managed SEO by{' '}
+            <a href="https://divo.co.in" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--c-mango)', textDecoration: 'underline' }}>
+              divo.co.in
+            </a>
+            {' · '}
+            SEO Software by{' '}
+            <a href="https://reigel.in" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--c-mango)', textDecoration: 'underline' }}>
+              reigel.in
+            </a>
+          </p>
           <div className="footer-legal">
             <a href="#">Privacy Policy</a>
             <a href="#">Terms of Trade</a>
