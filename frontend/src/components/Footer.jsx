@@ -24,11 +24,11 @@ function Footer() {
           <div className="footer-social">
             <h3>Connect</h3>
             <div className="social-icons">
-              <a href="https://www.linkedin.com/in/aishwarya-ingale1105/" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.linkedin.com/in/aishwarya-ingale1105/" target="_blank" rel="noopener noreferrer" aria-label="AIVA Enterprises on LinkedIn">
                 <i className="ph ph-linkedin-logo"></i>
               </a>
-              <a href="#">
-                <i className="ph ph-instagram-logo"></i>
+              <a href="https://wa.me/918828177533" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+                <i className="ph ph-whatsapp-logo"></i>
               </a>
             </div>
           </div>
@@ -47,8 +47,8 @@ function Footer() {
             </a>
           </p>
           <div className="footer-legal">
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Trade</a>
+            <Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="/terms-of-trade">Terms of Trade</Link>
           </div>
         </div>
       </div>

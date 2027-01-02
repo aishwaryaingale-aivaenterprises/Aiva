@@ -12,24 +12,24 @@ function HomeHero() {
   useGSAP(() => {
       const tlHero = gsap.timeline();
 
-      // Text Reveal
+      // Text Reveal (keep opacity: 1 so LCP text paints immediately without waiting for JS)
       tlHero
         .fromTo(
           '.hero-title .reveal-text',
-          { y: 100, opacity: 0 },
-          { y: 0, opacity: 1, duration: 1, stagger: 0.2, ease: 'power4.out' }
+          { y: 18 },
+          { y: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out' }
         )
         .fromTo(
           '.hero-subtitle',
-          { y: 30, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' },
-          '-=0.6'
+          { y: 12 },
+          { y: 0, duration: 0.5, ease: 'power3.out' },
+          '-=0.4'
         )
         .fromTo(
           '.hero-buttons',
-          { y: 30, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' },
-          '-=0.6'
+          { y: 12 },
+          { y: 0, duration: 0.5, ease: 'power3.out' },
+          '-=0.4'
         );
 
       // Floating Parallax Setup
@@ -83,7 +83,9 @@ function HomeHero() {
 
       {/* Floating Parallax Elements */}
       <div className="floating-elements">
-        <img loading="lazy" decoding="async"
+        <img
+          fetchPriority="high"
+          decoding="sync"
           src="/assets/images/home.webp"
           className="float-item f-mango"
           alt="Premium Fruit Pulp Bottles"

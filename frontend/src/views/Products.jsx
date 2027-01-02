@@ -149,6 +149,11 @@ function Products({ categorySlug }) {
                 <Link href="/why-aiva" className="btn btn-outline" style={{ fontSize: '0.85rem', padding: '8px 16px' }}>
                   Why Choose AIVA
                 </Link>
+                {categorySlug === 'aseptic' && (
+                  <Link href="/ginger-garlic-paste" className="btn btn-outline" style={{ fontSize: '0.85rem', padding: '8px 16px' }}>
+                    Ginger Garlic Paste
+                  </Link>
+                )}
               </div>
             </div>
           </div>

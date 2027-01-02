@@ -15,8 +15,14 @@ export default function sitemap() {
     { url: `${BASE_URL}/crop-reports`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${BASE_URL}/why-aiva`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/case-studies`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/pomegranate-juice-concentrate`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/papaya-slice-dice`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/ginger-garlic-paste`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/jamun-pulp`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/about`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/contact`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/privacy-policy`, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${BASE_URL}/terms-of-trade`, changeFrequency: 'yearly', priority: 0.3 },
   ];
 
   const categoryRoutes = CATEGORIES.map((slug) => ({

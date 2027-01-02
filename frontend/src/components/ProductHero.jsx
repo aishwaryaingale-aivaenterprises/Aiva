@@ -9,22 +9,20 @@ function ProductHero() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Text reveals
+      // Text reveals (keep opacity visible for immediate LCP)
       gsap.to('.prod-hero .reveal-text', {
         y: 0,
-        opacity: 1,
-        duration: 1,
-        stagger: 0.2,
+        duration: 0.6,
+        stagger: 0.1,
         ease: 'power3.out',
       });
 
       // Product composition entrance
       gsap.from('.prod-hero-composition img', {
-        y: 100,
-        opacity: 0,
-        duration: 1.5,
-        stagger: 0.2,
-        ease: 'back.out(1.2)',
+        y: 24,
+        duration: 0.7,
+        stagger: 0.1,
+        ease: 'power2.out',
       });
 
       // Mouse Parallax for Hero Products
@@ -79,13 +77,17 @@ function ProductHero() {
         </div>
 
         <div className="split-right prod-hero-composition">
-          <img loading="lazy" decoding="async"
+          <img
+            fetchPriority="high"
+            decoding="sync"
             src="/assets/images/tomatoabout.webp"
             className="prod-float main-prod"
             alt="Tomato Paste"
             data-speed="1.2"
           />
-          <img loading="lazy" decoding="async"
+          <img
+            fetchPriority="high"
+            decoding="sync"
             src="/assets/images/pulp/totapurimangopulp.webp"
             className="prod-float sub-prod-1"
             alt="Totapuri Mango"

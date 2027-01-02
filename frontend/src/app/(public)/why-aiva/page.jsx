@@ -3,10 +3,10 @@ import SEO from '@/components/SEO';
 
 export const metadata = {
   title: 'Why Choose AIVA Enterprises for Bulk Food Export | India',
-  description: 'Partner with AIVA Enterprises for bulk aseptic fruit pulps, high-Brix concentrates, and IQF produce — 70 MT/day capacity, Navi Mumbai port access, and 10+ certifications.',
+  description: 'Choose AIVA Enterprises for bulk aseptic fruit pulps, concentrates & IQF produce — 70 MT/day capacity, JNPT port access, 10+ certifications.',
   openGraph: {
     title: 'Why Choose AIVA Enterprises for Bulk Food Export | India',
-    description: 'Partner with AIVA Enterprises for bulk aseptic fruit pulps, high-Brix concentrates, and IQF produce — 70 MT/day capacity, Navi Mumbai port access, and 10+ certifications.',
+    description: 'Choose AIVA Enterprises for bulk aseptic fruit pulps, concentrates & IQF produce — 70 MT/day capacity, JNPT port access, 10+ certifications.',
   },
   alternates: {
     canonical: '/why-aiva',

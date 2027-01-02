@@ -151,7 +151,7 @@ export default async function GuideDetailPage({ params }) {
                 {guide.relatedProducts.map((item) => (
                   <Link
                     key={item.slug}
-                    href={item.slug === 'products' ? '/products' : `/products/${item.slug}`}
+                    href={item.absolute ? `/${item.slug}` : item.slug === 'products' ? '/products' : `/products/${item.slug}`}
                     className="btn btn-outline"
                   >
                     {item.label}

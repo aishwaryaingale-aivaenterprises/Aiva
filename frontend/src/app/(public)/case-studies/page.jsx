@@ -3,10 +3,10 @@ import SEO from '@/components/SEO';
 
 export const metadata = {
   title: 'B2B Export Supply-Chain Case Studies | AIVA Enterprises',
-  description: 'Explore how AIVA Enterprises executes bulk aseptic fruit pulp, high-Brix concentrate, and -18°C IQF cold-chain export workflows for global food & beverage manufacturers.',
+  description: 'B2B export case studies from AIVA Enterprises: aseptic mango pulp drums, high-Brix concentrates, and -18°C IQF cold-chain consolidation.',
   openGraph: {
     title: 'B2B Export Supply-Chain Case Studies | AIVA Enterprises',
-    description: 'Explore how AIVA Enterprises executes bulk aseptic fruit pulp, high-Brix concentrate, and -18°C IQF cold-chain export workflows for global food & beverage manufacturers.',
+    description: 'B2B export case studies from AIVA Enterprises: aseptic mango pulp drums, high-Brix concentrates, and -18°C IQF cold-chain consolidation.',
   },
   alternates: {
     canonical: '/case-studies',

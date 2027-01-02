@@ -16,13 +16,15 @@ export async function generateMetadata({ params }) {
 
   if (categorySlug) {
     const meta = CATEGORY_META[categorySlug];
-    const title = `${meta.title} | AIVA Enterprises`;
+    const isAlias = slug !== categorySlug;
+    const title = isAlias ? `${meta.title} (Archive) | AIVA Enterprises` : `${meta.title} | AIVA Enterprises`;
     return {
       title,
       description: meta.description,
       openGraph: { title, description: meta.description },
       twitter: { title, description: meta.description },
       alternates: { canonical: `/products/${categorySlug}` },
+      ...(isAlias ? { robots: { index: false, follow: true } } : {}),
     };
   }
 

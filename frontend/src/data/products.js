@@ -134,11 +134,11 @@ export const productsData = [
   {
     id: 'banana-dices',
     slug: 'banana-dices',
-    name: 'Banana Dices',
-    seoTitle: 'IQF Banana Dices & Slices Exporter | AIVA Enterprises',
+    name: 'Banana Whole Slice Dice',
+    seoTitle: 'Banana Whole Slice Dice | AIVA Enterprises',
     category: 'IQF',
     tab: 'iqf-fruits',
-    description: 'Individually Quick Frozen (IQF) Banana Dices processed at peak ripeness for smoothies, bakery, and dairy toppings. Supplied in bulk export cartons.',
+    description: 'Individually Quick Frozen (IQF) Banana Whole, Slices & Dices processed at peak ripeness for smoothies, bakery, and dairy toppings in bulk cartons.',
     brix: '18° – 22° Brix',
     shelfLife: '24 Months',
     image: '/assets/images/products/iqf_fruits/bananadices.webp'
@@ -290,11 +290,11 @@ export const productsData = [
   {
     id: 'onion',
     slug: 'onion',
-    name: 'Onion',
-    seoTitle: 'IQF Frozen Onion Dices Bulk Exporter | AIVA Enterprises',
+    name: 'Dehydrated & IQF Onion',
+    seoTitle: 'Dehydrated Onion & IQF Onion Exporter | AIVA Enterprises',
     category: 'IQF',
     tab: 'iqf-frozen',
-    description: 'Individually Quick Frozen (IQF) Red & White Onion Dices ready-to-use for sauces, ready meals, and foodservice kitchens. Bulk export cold-chain supply.',
+    description: 'Bulk Indian Dehydrated Onion (flakes, kibbled, powder) and IQF Red & White Onion Dices for sauces, seasoning blends, and commercial kitchens.',
     brix: 'N/A (IQF Vegetable)',
     shelfLife: '24 Months',
     image: '/assets/images/products/iqf_frozen/onion.webp'

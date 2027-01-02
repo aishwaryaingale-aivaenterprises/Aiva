@@ -160,6 +160,7 @@ function ProductCategories() {
               { slug: 'pink-white-guava-pulp', label: 'Pink/White Guava Pulp' },
               { slug: 'white-guava-concentrate', label: 'White Guava Concentrate' },
               { slug: 'strawberry', label: 'IQF Strawberry' },
+              { slug: 'onion', label: 'Dehydrated & IQF Onion' },
             ].map((item) => (
               <Link
                 key={item.slug}
@@ -170,6 +171,12 @@ function ProductCategories() {
                 {item.label}
               </Link>
             ))}
+            <Link href="/ginger-garlic-paste" className="btn btn-outline" style={{ fontSize: '0.82rem', padding: '8px 14px' }}>
+              Ginger Garlic Paste
+            </Link>
+            <Link href="/jamun-pulp" className="btn btn-outline" style={{ fontSize: '0.82rem', padding: '8px 14px' }}>
+              Jamun Pulp
+            </Link>
           </div>
         </div>
       </div>

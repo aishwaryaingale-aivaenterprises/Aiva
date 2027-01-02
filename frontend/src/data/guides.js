@@ -67,6 +67,7 @@ export const guidesData = [
       { slug: 'papaya-pulp', label: 'Papaya Pulp' },
       { slug: 'pink-white-guava-pulp', label: 'Pink/White Guava Pulp' },
       { slug: 'totapuri-mango-concentrate', label: 'Totapuri Mango Concentrate' },
+      { slug: 'jamun-pulp', label: 'Jamun Pulp', absolute: true },
     ],
     sections: [
       {
@@ -161,6 +162,7 @@ export const guidesData = [
       { slug: 'totapuri-mango-concentrate', label: 'Totapuri Mango Concentrate' },
       { slug: 'white-guava-concentrate', label: 'White Guava Concentrate' },
       { slug: 'banana-concentrate', label: 'Banana Concentrate' },
+      { slug: 'pomegranate-juice-concentrate', label: 'Pomegranate Juice Concentrate', absolute: true },
       { slug: 'concentrates', label: 'All Fruit Concentrates' },
     ],
     sections: [
@@ -328,6 +330,8 @@ export const guidesData = [
       { slug: 'onion', label: 'IQF Frozen Onion Dices' },
       { slug: 'coriander-green-chilli', label: 'IQF Coriander & Green Chilli' },
       { slug: 'tomato', label: 'IQF Frozen Tomato' },
+      { slug: 'banana-dices', label: 'Banana Whole Slice Dice' },
+      { slug: 'papaya-slice-dice', label: 'Papaya Slice Dice', absolute: true },
       { slug: 'iqf-frozen', label: 'All Frozen Products' },
     ],
     sections: [

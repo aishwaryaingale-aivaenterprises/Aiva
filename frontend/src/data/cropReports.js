@@ -9,6 +9,7 @@ export const cropReportsData = [
     growingRegions: 'Ratnagiri & Devgad (Maharashtra); Gir & Junagadh (Gujarat)',
     publishedAt: '2026-12-28',
     relatedProductSlugs: ['alphonso-mango-pulp', 'kesar-mango-pulp'],
+    extraLinks: [{ href: '/jamun-pulp', label: 'Jamun Pulp' }],
     summary: 'An export procurement overview of India’s premium Alphonso and Kesar mango harvest windows, Brix development, and 215 kg aseptic drum availability for global beverage and dairy buyers.',
     sections: [
       {
@@ -41,6 +42,7 @@ export const cropReportsData = [
     growingRegions: 'Chittoor (Andhra Pradesh) & Krishnagiri (Tamil Nadu)',
     publishedAt: '2026-12-28',
     relatedProductSlugs: ['totapuri-mango-pulp', 'totapuri-mango-concentrate', 'totapuri-mango-dices'],
+    extraLinks: [{ href: '/pomegranate-juice-concentrate', label: 'Pomegranate Juice Concentrate' }],
     summary: 'Seasonal supply intelligence on South India’s Totapuri mango belt—covering single-strength aseptic pulp, 28° Min Brix concentrate, and IQF Totapuri mango dices.',
     sections: [
       {

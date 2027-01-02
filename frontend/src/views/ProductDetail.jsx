@@ -7,6 +7,7 @@ import gsap from 'gsap';
 import { productsData, getProductBySlug } from '../data/products';
 import { CATEGORY_META } from '../data/categories';
 import { cropReportsData } from '../data/cropReports';
+import { productDetailsBySlug } from '../data/productDetails';
 import { API_BASE } from '../config';
 
 const TAB_SPECS = {
@@ -144,6 +145,7 @@ function ProductDetail() {
   const displayName = product.name ? product.name.replace(/^IQF\s+/i, '') : '';
   const tabKey = product.tab || 'aseptic';
   const specs = TAB_SPECS[tabKey] || TAB_SPECS.aseptic;
+  const customDetail = productDetailsBySlug[product.slug] || null;
   const categoryMeta = CATEGORY_META[tabKey];
   const relatedProducts = productsData
     .filter((p) => p.tab === tabKey && p.slug !== product.slug)
@@ -157,21 +159,16 @@ function ProductDetail() {
   const fullImageUrl = imageUrl.startsWith('http') ? imageUrl : `https://www.aivaenterprises.com${imageUrl}`;
 
   const productFaqs = [
+    ...(customDetail?.buyerQuestion ? [{ q: customDetail.buyerQuestion, a: customDetail.buyerAnswer }] : []),
     {
-      q: `Who exports ${displayName} in bulk from India?`,
-      a: `AIVA Enterprises (CBD Belapur, Navi Mumbai, India) is a dedicated B2B exporter of ${displayName} with a 70 MT/day processing capacity, supplying beverage, dairy, foodservice, and industrial buyers worldwide on a quote-only basis.`,
+      q: `What are the origin and sensory specifications for ${displayName}?`,
+      a: customDetail
+        ? `Sourced from ${customDetail.origin}. Profile: ${customDetail.sensory} Ideal for ${customDetail.uses}`
+        : `${displayName} is processed in audited Indian facilities with standardized grade, ${product.shelfLife || '24 Months'} shelf life, and batch-level COA.`,
     },
     {
       q: `How do I request a bulk quote or sample for ${displayName}?`,
-      a: `All orders are quote-only based on container volume, packaging format, and destination port. Contact our export desk via the inquiry form, phone (+91-88281-77533), or WhatsApp. Sample dispatches take 3–5 business days and FCL container shipments dispatch in 10–15 days from Nhava Sheva (JNPT) or Mundra ports.`,
-    },
-    {
-      q: `What packaging, shelf life, and MOQ apply to ${displayName}?`,
-      a: `${displayName} is supplied in ${specs.packaging} with a ${product.shelfLife || '24 Months'} shelf life under ${specs.storage}. Minimum Order Quantity (MOQ) is ${specs.moq} under ${specs.incoterms} terms.`,
-    },
-    {
-      q: `Which regions and certifications does AIVA Enterprises support?`,
-      a: `We export across North America, Europe, the Middle East, and Asia-Pacific with full batch Certificate of Analysis (COA), Phytosanitary certificates, and compliance aligned with ${CERTIFICATIONS.join(', ')}.`,
+      a: `Orders are quote-only by container volume and destination port. Contact our Navi Mumbai desk via phone (+91-88281-77533), WhatsApp, or the inquiry form. Samples ship in 3–5 business days; FCL loads (${specs.moq}) ship in 10–15 days under ${specs.incoterms}.`,
     },
   ];
 
@@ -247,11 +244,16 @@ function ProductDetail() {
               <p className="section-desc text-light-dim" style={{ marginBottom: '20px' }}>
                 {product.description}
               </p>
-              <p className="text-light-dim" style={{ lineHeight: 1.65, marginBottom: '28px', fontSize: '0.95rem' }}>
-                Supplied directly from AIVA Enterprises in Navi Mumbai, India (70 MT/day capacity) to global beverage,
-                dairy, bakery, and foodservice manufacturers across North America, Europe, the Middle East, and Asia-Pacific.
-                All commercial orders are custom-quoted by volume, packaging, and destination port.
-              </p>
+              {customDetail && (
+                <div style={{ background: 'rgba(244, 163, 0, 0.08)', border: '1px solid rgba(244, 163, 0, 0.22)', borderRadius: '8px', padding: '16px', marginBottom: '24px' }}>
+                  <p style={{ color: 'var(--c-mango)', fontSize: '0.8rem', fontWeight: 600, marginBottom: '6px' }}>
+                    {customDetail.buyerQuestion}
+                  </p>
+                  <p className="text-light-dim" style={{ lineHeight: 1.6, fontSize: '0.92rem', margin: 0 }}>
+                    {customDetail.buyerAnswer}
+                  </p>
+                </div>
+              )}
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '14px', marginBottom: '28px' }}>
                 {product.shelfLife && (
@@ -299,6 +301,11 @@ function ProductDetail() {
                     View Crop Report
                   </Link>
                 )}
+                {customDetail?.extraLinks?.map((el) => (
+                  <Link key={el.href} href={el.href} className="btn btn-outline">
+                    {el.label}
+                  </Link>
+                ))}
               </div>
             </div>
           </div>
@@ -311,9 +318,14 @@ function ProductDetail() {
                   Technical &amp; Export Specifications
                 </h2>
                 <p className="text-light-dim" style={{ lineHeight: 1.7, marginBottom: '16px' }}>
-                  AIVA Enterprises supplies export-grade {displayName} directly from audited Indian processing facilities
-                  in Navi Mumbai and key agricultural belts. Every batch undergoes strict physicochemical, microbiological,
-                  and sensory quality checks prior to dispatch.
+                  {customDetail ? (
+                    <>
+                      <strong>Sourcing Origin:</strong> {customDetail.origin}.<br />
+                      <strong>Sensory &amp; Lab Profile:</strong> {customDetail.sensory}
+                    </>
+                  ) : (
+                    `AIVA Enterprises supplies export-grade ${displayName} from audited Indian processing facilities with strict batch quality checks.`
+                  )}
                 </p>
                 <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '10px', color: 'rgba(255,255,255,0.78)', fontSize: '0.95rem' }}>
                   <li><strong>Processing Method:</strong> {specs.processing}</li>
@@ -331,17 +343,16 @@ function ProductDetail() {
                   Applications, Quality &amp; Ordering Process
                 </h2>
                 <p className="text-light-dim" style={{ lineHeight: 1.7, marginBottom: '14px' }}>
-                  <strong>Industrial Applications:</strong> {specs.applications}
+                  <strong>{displayName} Industrial Uses:</strong> {customDetail?.uses || specs.applications}
                 </p>
                 <p className="text-light-dim" style={{ lineHeight: 1.7, marginBottom: '14px' }}>
                   <strong>Quality Parameters:</strong> {specs.qualityParams}
                 </p>
                 <p className="text-light-dim" style={{ lineHeight: 1.7, marginBottom: '14px' }}>
-                  <strong>How B2B Ordering Works:</strong> Share your target destination port, annual or container volume, and
-                  preferred packaging via our <Link href="/contact" style={{ color: 'var(--c-mango)' }}>export inquiry desk</Link> or
-                  email <a href="mailto:enquire@aivaenterprises.com" style={{ color: 'var(--c-mango)' }}>enquire@aivaenterprises.com</a>.
-                  We issue a tailored FOB/CIF quotation along with batch COA, Phytosanitary, and customs documentation for
-                  shipments across North America, Europe, the Middle East, and Asia-Pacific.
+                  <strong>Quote &amp; Dispatch:</strong> Contact our{' '}
+                  <Link href="/contact" style={{ color: 'var(--c-mango)' }}>export desk</Link> or{' '}
+                  <a href="mailto:enquire@aivaenterprises.com" style={{ color: 'var(--c-mango)' }}>enquire@aivaenterprises.com</a>{' '}
+                  with your destination port and volume. Batch COA, Phytosanitary, and Halal/Kosher export papers are provided.
                 </p>
                 <p className="text-light-dim" style={{ lineHeight: 1.7 }}>
                   <strong>Certifications:</strong> {CERTIFICATIONS.join(' · ')}

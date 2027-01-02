@@ -123,6 +123,11 @@ export default async function CropReportDetailPage({ params }) {
                   </Link>
                 );
               })}
+              {report.extraLinks?.map((el) => (
+                <Link key={el.href} href={el.href} className="btn btn-outline">
+                  {el.label}
+                </Link>
+              ))}
             </div>
           </div>
 

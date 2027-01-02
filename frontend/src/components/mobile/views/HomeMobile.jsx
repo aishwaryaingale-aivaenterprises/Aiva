@@ -40,12 +40,11 @@ export default function HomeMobile({ setActiveTab }) {
       {/* Hero Section */}
       <section className="px-6 pt-12 pb-8 relative overflow-hidden bg-gradient-to-b from-[var(--c-black)] to-[var(--c-dark)]">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 0 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
           className="flex items-center justify-between mb-8"
         >
-          <img loading="lazy" decoding="async" src="/assets/images/products/newlogo.webp" alt="AIVA Logo" className="h-24 w-auto object-contain object-left drop-shadow-sm -mt-2 -ml-8 scale-110 origin-left" />
+          <img fetchPriority="high" decoding="sync" src="/assets/images/products/newlogo.webp" alt="AIVA Logo" className="h-24 w-auto object-contain object-left drop-shadow-sm -mt-2 -ml-8 scale-110 origin-left" />
           <div className="flex flex-col items-end justify-center h-full">
             <button
               onClick={() => setActiveTab('contact')}
@@ -57,9 +56,8 @@ export default function HomeMobile({ setActiveTab }) {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 1, y: 0 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
           className="text-left"
         >
           <h2 className="font-serif font-black text-[42px] leading-[1.05] text-[var(--c-white)] mb-5 tracking-tight text-left">
